@@ -1,0 +1,2220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morning Kaapi — Bengaluru's Weekly Newsletter</title>
+    <meta
+      name="description"
+      content="A free weekly newsletter about Bangalore. City stories, startup culture, darshinis, events, and the spirit of namma Bengaluru — every Tuesday morning."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Inter:wght@300;400;500;600&family=Noto+Serif+Kannada:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ============================================================
+ DESIGN TOKENS
+ ============================================================ */
+      :root {
+        --cream: #f5edd8;
+        --parchment: #ede0c4;
+        --coffee: #5c3a1e;
+        --dark-roast: #2e1a0e;
+        --caramel: #c4722a;
+        --gold: #d4a853;
+        --sage: #7a8c6e;
+        --mist: #f9f4ec;
+        --espresso: #1a0d05;
+
+        --font-serif: "Playfair Display", Georgia, serif;
+        --font-sans: "Inter", system-ui, sans-serif;
+        --font-kannada: "Noto Serif Kannada", serif;
+
+        --radius-sm: 8px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* ============================================================
+ RESET & BASE
+ ============================================================ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background: var(--cream);
+        color: var(--dark-roast);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        background: none;
+        font-family: inherit;
+      }
+      input {
+        font-family: inherit;
+      }
+      ul {
+        list-style: none;
+      }
+
+      /* ============================================================
+ TYPOGRAPHY UTILITIES
+ ============================================================ */
+      .serif {
+        font-family: var(--font-serif);
+      }
+      .kannada {
+        font-family: var(--font-kannada);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-serif);
+        line-height: 1.2;
+      }
+
+      .section-label {
+        font-family: var(--font-sans);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--caramel);
+        margin-bottom: 0.75rem;
+      }
+
+      /* ============================================================
+ LAYOUT UTILITIES
+ ============================================================ */
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .section-pad {
+        padding: 6rem 0;
+      }
+
+      /* fade-up animation removed */
+
+      /* ============================================================
+ BUTTONS
+ ============================================================ */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.75rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: var(--transition);
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background: var(--caramel);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--coffee);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(196, 114, 42, 0.35);
+      }
+
+      .btn-outline {
+        border: 2px solid var(--caramel);
+        color: var(--caramel);
+      }
+      .btn-outline:hover {
+        background: var(--caramel);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      .btn-ghost-light {
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        color: #fff;
+      }
+      .btn-ghost-light:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: #fff;
+      }
+
+      /* ============================================================
+ SUBSCRIBE FORM INLINE
+ ============================================================ */
+      .subscribe-form {
+        display: flex;
+        gap: 0.5rem;
+        max-width: 460px;
+      }
+      .subscribe-form input[type="email"] {
+        flex: 1;
+        padding: 0.75rem 1.25rem;
+        border-radius: 50px;
+        border: 2px solid var(--parchment);
+        background: rgba(255, 255, 255, 0.85);
+        color: var(--dark-roast);
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color var(--transition);
+      }
+      .subscribe-form input[type="email"]::placeholder {
+        color: #a08060;
+      }
+      .subscribe-form input[type="email"]:focus {
+        border-color: var(--caramel);
+      }
+      .subscribe-form--dark input[type="email"] {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: var(--cream);
+      }
+      .subscribe-form--dark input[type="email"]::placeholder {
+        color: rgba(245, 237, 216, 0.5);
+      }
+
+      /* ============================================================
+ TOAST NOTIFICATION
+ ============================================================ */
+      .toast {
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(120px);
+        background: var(--dark-roast);
+        color: var(--cream);
+        padding: 1rem 1.75rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+        z-index: 9999;
+        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        white-space: nowrap;
+      }
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* ============================================================
+ NAV
+ ============================================================ */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: 1.25rem 0;
+        transition:
+          background var(--transition),
+          box-shadow var(--transition),
+          padding var(--transition);
+      }
+      .nav.scrolled {
+        background: rgba(245, 237, 216, 0.97);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 2px 20px rgba(46, 26, 14, 0.1);
+        padding: 0.85rem 0;
+      }
+      .nav__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+      .nav__logo {
+        display: flex;
+        flex-direction: column;
+        line-height: 1;
+      }
+      .nav__logo-main {
+        font-family: var(--font-serif);
+        font-size: 1.35rem;
+        font-weight: 700;
+      }
+      .nav__logo-kannada {
+        font-family: var(--font-kannada);
+        font-size: 0.7rem;
+        margin-top: 2px;
+      }
+      .nav__links {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        margin-left: auto;
+      }
+      .nav__links a {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: rgba(245, 237, 216, 0.85);
+        transition: color var(--transition);
+      }
+      .nav__links a:hover {
+        color: #fff;
+      }
+      /* Once scrolled, nav has a light background — switch to dark ink */
+      .nav.scrolled .nav__links a {
+        color: var(--coffee);
+      }
+      .nav.scrolled .nav__links a:hover {
+        color: var(--caramel);
+      }
+      /* Also update logo to be light before scroll */
+      .nav__logo-main {
+        color: var(--cream);
+      }
+      .nav.scrolled .nav__logo-main {
+        color: var(--dark-roast);
+      }
+      .nav__logo-kannada {
+        color: rgba(212, 168, 83, 0.8);
+      }
+      .nav.scrolled .nav__logo-kannada {
+        color: var(--caramel);
+      }
+
+      /* Hamburger */
+      .nav__hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        padding: 4px;
+        cursor: pointer;
+      }
+      .nav__hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--dark-roast);
+        border-radius: 2px;
+        transition: var(--transition);
+      }
+      .nav__hamburger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .nav__hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .nav__hamburger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* Mobile nav drawer */
+      .nav__mobile {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        background: rgba(245, 237, 216, 0.98);
+        border-top: 1px solid var(--parchment);
+      }
+      .nav__mobile.open {
+        display: flex;
+      }
+      .nav__mobile a {
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--coffee);
+        border-bottom: 1px solid var(--parchment);
+        transition: background var(--transition);
+      }
+      .nav__mobile a:hover {
+        background: var(--parchment);
+      }
+      .nav__mobile .btn {
+        margin: 1rem 1.5rem;
+        align-self: flex-start;
+      }
+
+      @media (max-width: 768px) {
+        .nav__links,
+        .nav__cta {
+          display: none;
+        }
+        .nav__hamburger {
+          display: flex;
+        }
+      }
+
+      /* ============================================================
+ HERO SECTION — IMMERSIVE MOSAIC
+ ============================================================ */
+
+      /* Full-bleed dark hero with image mosaic filling the right half */
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        position: relative;
+        overflow: hidden;
+        background: var(--dark-roast);
+      }
+
+      /* ── Left panel: content ── */
+      .hero__panel-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 7rem 3.5rem 5rem 0;
+        padding-left: calc((100vw - 1200px) / 2 + 1.5rem);
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Subtle warm glow behind the text */
+      .hero__panel-left::before {
+        content: '';
+        position: absolute;
+        top: 20%; left: -10%;
+        width: 500px; height: 500px;
+        background: radial-gradient(circle, rgba(196,114,42,0.18), transparent 65%);
+        pointer-events: none;
+      }
+
+      .hero__eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 1.75rem;
+      }
+      .hero__eyebrow-line {
+        width: 32px;
+        height: 1.5px;
+        background: var(--caramel);
+      }
+      .hero__eyebrow-text {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--caramel);
+      }
+
+      .hero__headline {
+        font-family: var(--font-serif);
+        font-size: clamp(2.8rem, 4.5vw, 5rem);
+        font-weight: 900;
+        line-height: 1.05;
+        color: var(--cream);
+        margin-bottom: 0.5rem;
+      }
+      .hero__headline em {
+        font-style: italic;
+        color: var(--gold);
+      }
+
+      .hero__kannada {
+        font-family: var(--font-kannada);
+        font-size: 1rem;
+        color: rgba(212,168,83,0.55);
+        margin-bottom: 1.5rem;
+        display: block;
+        letter-spacing: 0.04em;
+      }
+
+      .hero__sub {
+        font-size: 1rem;
+        color: rgba(245,237,216,0.65);
+        max-width: 440px;
+        line-height: 1.75;
+        margin-bottom: 2.25rem;
+        font-weight: 300;
+      }
+
+      /* Subscribe form — sits right in the hero */
+      .hero__form-wrap { margin-bottom: 1.75rem; }
+
+      .hero__subscribe {
+        display: flex;
+        gap: 0;
+        max-width: 420px;
+        border-radius: 50px;
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+        border: 1.5px solid rgba(212,168,83,0.3);
+      }
+      .hero__subscribe input[type="email"] {
+        flex: 1;
+        padding: 0.9rem 1.4rem;
+        background: rgba(255,255,255,0.07);
+        border: none;
+        color: var(--cream);
+        font-size: 0.9rem;
+        outline: none;
+        font-family: var(--font-sans);
+        min-width: 0;
+      }
+      .hero__subscribe input[type="email"]::placeholder {
+        color: rgba(245,237,216,0.35);
+      }
+      .hero__subscribe input[type="email"]:focus {
+        background: rgba(255,255,255,0.11);
+      }
+      .hero__subscribe button {
+        padding: 0.9rem 1.5rem;
+        background: var(--caramel);
+        color: #fff;
+        font-size: 0.875rem;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        font-family: var(--font-sans);
+        white-space: nowrap;
+        transition: background 0.25s;
+        border-radius: 0;
+      }
+      .hero__subscribe button:hover { background: #a85a1e; }
+
+      .hero__social-proof {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        font-size: 0.82rem;
+        color: rgba(245,237,216,0.5);
+      }
+      .hero__avatars { display: flex; }
+      .hero__avatar {
+        width: 30px; height: 30px;
+        border-radius: 50%;
+        border: 2px solid var(--dark-roast);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.72rem;
+        margin-left: -7px;
+        font-weight: 700;
+      }
+      .hero__avatars .hero__avatar:first-child { margin-left: 0; }
+      .ha-1 { background: #d4a853; color: #fff; }
+      .ha-2 { background: #7a8c6e; color: #fff; }
+      .ha-3 { background: #c4722a; color: #fff; }
+      .ha-4 { background: #5c3a1e; color: #fff; }
+      .hero__proof-text strong { color: var(--cream); font-weight: 600; }
+
+      /* ── Right panel: mosaic of all 3 images ── */
+      .hero__panel-right {
+        position: relative;
+        overflow: hidden;
+        min-height: 100vh;
+      }
+
+      /* Dark overlay so images don't overwhelm */
+      .hero__mosaic-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          var(--dark-roast) 0%,
+          rgba(46,26,14,0.25) 30%,
+          transparent 60%
+        );
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      /* Three images in a vertical mosaic — each a third of the height */
+      .hero__mosaic {
+        position: absolute;
+        inset: 0;
+      }
+
+      .hero__mosaic-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        opacity: 0;
+        transition: opacity 1.2s ease;
+        animation: kenBurns 14s ease-in-out infinite alternate;
+        transform-origin: center center;
+      }
+      .hero__mosaic-img.active { opacity: 1; z-index: 1; }
+
+      .hero__mosaic-img:nth-child(1) { animation-name: kenBurns1; animation-duration: 14s; }
+      .hero__mosaic-img:nth-child(2) { animation-name: kenBurns2; animation-duration: 16s; animation-delay: -4s; }
+      .hero__mosaic-img:nth-child(3) { animation-name: kenBurns3; animation-duration: 12s; animation-delay: -8s; }
+
+      @keyframes kenBurns1 {
+        from { transform: scale(1.0) translate(0, 0); }
+        to   { transform: scale(1.08) translate(-2%, 2%); }
+      }
+      @keyframes kenBurns2 {
+        from { transform: scale(1.06) translate(2%, 0); }
+        to   { transform: scale(1.0) translate(-1%, -2%); }
+      }
+      @keyframes kenBurns3 {
+        from { transform: scale(1.0) translate(-1%, 1%); }
+        to   { transform: scale(1.08) translate(2%, -1%); }
+      }
+
+      /* Caption strip on the right panel */
+      .hero__caption {
+        position: absolute;
+        bottom: 2rem;
+        right: 1.75rem;
+        z-index: 3;
+        text-align: right;
+      }
+      .hero__caption-text {
+        font-family: var(--font-kannada);
+        font-size: 0.85rem;
+        color: rgba(245,237,216,0.45);
+        letter-spacing: 0.06em;
+      }
+
+      /* Issue pill — floats at top right */
+      .hero__issue-pill {
+        position: absolute;
+        top: 6rem;
+        right: 1.75rem;
+        z-index: 3;
+        background: rgba(245,237,216,0.08);
+        border: 1px solid rgba(212,168,83,0.3);
+        backdrop-filter: blur(8px);
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+
+      /* Scroll hint */
+      .hero__scroll-hint {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        color: rgba(245,237,216,0.3);
+        font-size: 0.65rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        animation: scrollBounce 2.5s ease-in-out infinite;
+      }
+      .hero__scroll-hint svg {
+        width: 14px; height: 14px;
+        stroke: rgba(245,237,216,0.3);
+      }
+      @keyframes scrollBounce {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        50%       { transform: translateX(-50%) translateY(6px); }
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto auto;
+        }
+        .hero__panel-left {
+          padding: 7rem 1.5rem 3rem;
+        }
+        .hero__panel-right {
+          min-height: 55vw;
+          height: 55vw;
+        }
+        .hero__mosaic-overlay {
+          background: linear-gradient(
+            to bottom,
+            var(--dark-roast) 0%,
+            transparent 40%
+          );
+        }
+      }
+      @media (max-width: 480px) {
+        .hero__subscribe { flex-direction: column; border-radius: 12px; }
+        .hero__subscribe button { border-radius: 0 0 10px 10px; padding: 0.85rem; }
+      }
+
+      /* ============================================================
+ MARQUEE TICKER
+ ============================================================ */
+      .ticker {
+        background: var(--dark-roast);
+        padding: 0.9rem 0;
+        overflow: hidden;
+        white-space: nowrap;
+        position: relative;
+      }
+      .ticker__track {
+        display: inline-flex;
+        animation: tickerScroll 28s linear infinite;
+      }
+      .ticker__track:hover {
+        animation-play-state: paused;
+      }
+      .ticker__item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.82rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: var(--cream);
+        text-transform: uppercase;
+        padding: 0 1.5rem;
+      }
+      .ticker__dot {
+        color: var(--gold);
+        font-size: 0.6rem;
+      }
+      @keyframes tickerScroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ============================================================
+ ABOUT / RITUAL SECTION
+ ============================================================ */
+      .ritual {
+        background: var(--parchment);
+      }
+      .ritual__inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+      }
+
+      /* Ritual stacked image element */
+      .ritual-visual {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+      }
+      .ritual-stack {
+        position: relative;
+        width: 540px;
+        height: 540px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .ritual-stack__img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: block;
+      }
+      .ritual-stack__img--circle2 {
+        width: 480px;
+        height: 480px;
+        z-index: 2;
+        object-fit: contain;
+      }
+      .ritual-stack__img--chai {
+        width: 400px;
+        height: 400px;
+        z-index: 3;
+        object-fit: contain;
+      }
+
+      .ritual__text .ritual__headline {
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--dark-roast);
+        margin-bottom: 1rem;
+        line-height: 1.15;
+      }
+      .ritual__text p {
+        color: var(--coffee);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+        line-height: 1.75;
+      }
+
+      .pillars {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .pillar {
+        background: var(--cream);
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+        border: 1px solid rgba(92, 58, 30, 0.08);
+        transition:
+          transform var(--transition),
+          box-shadow var(--transition);
+      }
+      .pillar:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(92, 58, 30, 0.12);
+      }
+      .pillar__icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .pillar__name {
+        font-family: var(--font-serif);
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--dark-roast);
+        margin-bottom: 0.3rem;
+      }
+      .pillar__desc {
+        font-size: 0.8rem;
+        color: var(--coffee);
+        line-height: 1.5;
+      }
+
+      @media (max-width: 768px) {
+        .ritual__inner {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        .ritual__inner {
+        }
+      }
+
+      /* ============================================================
+ BANGALORE SECTION
+ ============================================================ */
+      .bangalore {
+        background: var(--dark-roast);
+        position: relative;
+        overflow: hidden;
+        padding-bottom: clamp(14rem, 22vw, 20rem);
+      }
+      .bangalore__headline {
+        font-size: clamp(2rem, 4.5vw, 3.5rem);
+        color: var(--cream);
+        text-align: center;
+        margin-bottom: 0.75rem;
+        line-height: 1.2;
+      }
+      .bangalore__headline em {
+        color: var(--gold);
+        font-style: italic;
+      }
+      .bangalore__sub {
+        text-align: center;
+        color: rgba(245, 237, 216, 0.6);
+        margin-bottom: 3.5rem;
+        font-size: 0.95rem;
+      }
+      .blr-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+      .blr-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: var(--radius-md);
+        padding: 1.75rem;
+        transition:
+          background var(--transition),
+          transform var(--transition);
+        cursor: default;
+      }
+      .blr-card:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-4px);
+      }
+      .blr-card__icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+      .blr-card__title {
+        font-family: var(--font-serif);
+        font-size: 1.1rem;
+        color: var(--gold);
+        margin-bottom: 0.5rem;
+      }
+      .blr-card__desc {
+        font-size: 0.85rem;
+        color: rgba(245, 237, 216, 0.65);
+        line-height: 1.65;
+      }
+
+      /* Bottom city artwork */
+      .skyline {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: clamp(160px, 22vw, 280px);
+        opacity: 0.5;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .skyline img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 62%;
+      }
+
+      @media (max-width: 900px) {
+        .blr-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .blr-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ============================================================
+ WHAT'S INSIDE SECTION
+ ============================================================ */
+      .inside {
+        background: var(--mist);
+      }
+      .inside__headline {
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--dark-roast);
+        margin-bottom: 0.5rem;
+      }
+      .inside__sub {
+        color: var(--coffee);
+        margin-bottom: 3rem;
+        font-size: 0.95rem;
+      }
+      .inside-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto auto auto;
+        gap: 1.25rem;
+      }
+      .inside-card {
+        background: #fff;
+        border-radius: var(--radius-md);
+        padding: 1.75rem;
+        border: 1px solid rgba(92, 58, 30, 0.07);
+        box-shadow: 0 2px 12px rgba(92, 58, 30, 0.05);
+        transition:
+          transform var(--transition),
+          box-shadow var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+      .inside-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 32px rgba(92, 58, 30, 0.12);
+      }
+      /* The First Pour: wide card */
+      .inside-card--wide {
+        grid-column: span 3;
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+        background: linear-gradient(135deg, var(--dark-roast), var(--coffee));
+        color: var(--cream);
+        border-color: transparent;
+      }
+      .inside-card--wide .ic-icon {
+        font-size: 3.5rem;
+        flex-shrink: 0;
+      }
+      .inside-card--wide .ic-title {
+        color: var(--gold);
+        font-size: 1.4rem;
+      }
+      .inside-card--wide .ic-tag {
+        background: rgba(255, 255, 255, 0.1);
+        color: rgba(245, 237, 216, 0.7);
+      }
+      .inside-card--wide .ic-desc {
+        color: rgba(245, 237, 216, 0.8);
+      }
+
+      .ic-tag {
+        display: inline-block;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        background: rgba(196, 114, 42, 0.1);
+        color: var(--caramel);
+        padding: 0.2rem 0.65rem;
+        border-radius: 50px;
+        margin-bottom: 0.75rem;
+      }
+      .ic-icon {
+        font-size: 1.75rem;
+        margin-bottom: 0.75rem;
+      }
+      .ic-title {
+        font-family: var(--font-serif);
+        font-size: 1.1rem;
+        color: var(--dark-roast);
+        margin-bottom: 0.4rem;
+        font-weight: 700;
+      }
+      .ic-desc {
+        font-size: 0.83rem;
+        color: var(--coffee);
+        line-height: 1.6;
+      }
+      .ic-accent {
+        position: absolute;
+        top: -20px;
+        right: -20px;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--caramel);
+        opacity: 0.05;
+      }
+
+      @media (max-width: 900px) {
+        .inside-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .inside-card--wide {
+          grid-column: span 2;
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 560px) {
+        .inside-grid {
+          grid-template-columns: 1fr;
+        }
+        .inside-card--wide {
+          grid-column: span 1;
+        }
+      }
+
+      /* ============================================================
+ COMMUNITY VOICES (TESTIMONIALS)
+ ============================================================ */
+      .community {
+        background: var(--parchment);
+      }
+      .community__headline {
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--dark-roast);
+        margin-bottom: 0.5rem;
+      }
+      .community__sub {
+        color: var(--coffee);
+        margin-bottom: 3rem;
+        font-size: 0.95rem;
+      }
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+      .testi-card {
+        background: var(--cream);
+        border-radius: var(--radius-md);
+        padding: 1.75rem;
+        border: 1px solid rgba(92, 58, 30, 0.07);
+        transition:
+          transform var(--transition),
+          box-shadow var(--transition);
+      }
+      .testi-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 28px rgba(92, 58, 30, 0.1);
+      }
+      .testi-stars {
+        color: var(--gold);
+        font-size: 0.85rem;
+        margin-bottom: 0.85rem;
+      }
+      .testi-quote {
+        font-size: 0.92rem;
+        color: var(--coffee);
+        line-height: 1.7;
+        font-style: italic;
+        margin-bottom: 1.25rem;
+        position: relative;
+      }
+      .testi-quote::before {
+        content: "\201C";
+        font-family: var(--font-serif);
+        font-size: 3rem;
+        color: var(--caramel);
+        opacity: 0.25;
+        line-height: 0;
+        position: absolute;
+        top: 10px;
+        left: -6px;
+      }
+      .testi-author {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+      .testi-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .testi-name {
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: var(--dark-roast);
+      }
+      .testi-role {
+        font-size: 0.77rem;
+        color: var(--sage);
+      }
+
+      @media (max-width: 900px) {
+        .testimonials-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ============================================================
+ SAMPLE EDITION SECTION
+ ============================================================ */
+      .sample {
+        background: var(--cream);
+      }
+      .sample__inner {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      .sample__headline {
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--dark-roast);
+        margin-bottom: 1rem;
+        line-height: 1.2;
+      }
+      .sample__desc {
+        color: var(--coffee);
+        font-size: 0.97rem;
+        line-height: 1.75;
+        margin-bottom: 0.75rem;
+      }
+      .sample__features {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        margin: 1.5rem 0 2rem;
+      }
+      .sample__feature {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.88rem;
+        color: var(--coffee);
+      }
+      .sample__feature::before {
+        content: "";
+        color: var(--caramel);
+        font-size: 0.65rem;
+        flex-shrink: 0;
+      }
+
+      /* Email mockup */
+      .email-mockup {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        box-shadow: 0 24px 64px rgba(46, 26, 14, 0.18);
+        overflow: hidden;
+        border: 1px solid rgba(92, 58, 30, 0.1);
+      }
+      .email-topbar {
+        background: #f3f3f5;
+        border-bottom: 1px solid #e0e0e4;
+        padding: 0.75rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .email-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .ed-r {
+        background: #ff5f57;
+      }
+      .ed-y {
+        background: #febc2e;
+      }
+      .ed-g {
+        background: #28c840;
+      }
+      .email-topbar-text {
+        margin-left: auto;
+        font-size: 0.72rem;
+        color: #999;
+      }
+      .email-header {
+        background: var(--dark-roast);
+        padding: 1.5rem;
+        text-align: center;
+      }
+      .email-header__logo {
+        font-family: var(--font-serif);
+        font-size: 1.2rem;
+        color: var(--cream);
+        font-weight: 700;
+      }
+      .email-header__date {
+        font-size: 0.72rem;
+        color: rgba(245, 237, 216, 0.5);
+        margin-top: 0.25rem;
+      }
+      .email-body {
+        padding: 1.25rem;
+      }
+      .email-section {
+        border-bottom: 1px solid #f0ebe2;
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+      }
+      .email-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+      .email-section-label {
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--caramel);
+        margin-bottom: 0.35rem;
+      }
+      .email-section-title {
+        font-family: var(--font-serif);
+        font-size: 0.97rem;
+        font-weight: 700;
+        color: var(--dark-roast);
+        margin-bottom: 0.3rem;
+      }
+      .email-section-text {
+        font-size: 0.77rem;
+        color: #6b5040;
+        line-height: 1.55;
+      }
+
+      @media (max-width: 900px) {
+        .sample__inner {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+      }
+
+      /* ============================================================
+ FINAL CTA SECTION
+ ============================================================ */
+      .final-cta {
+        background: var(--dark-roast);
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      }
+      .final-cta::before {
+        content: "";
+        position: absolute;
+        top: -120px;
+        left: 50%;
+        width: 600px;
+        height: 600px;
+        transform: translateX(-50%);
+        background: radial-gradient(
+          circle,
+          rgba(196, 114, 42, 0.15),
+          transparent 65%
+        );
+        pointer-events: none;
+      }
+      .final-cta__icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+      .final-cta__headline {
+        font-size: clamp(2rem, 5vw, 3.75rem);
+        color: var(--cream);
+        line-height: 1.15;
+        margin-bottom: 0.75rem;
+      }
+      .final-cta__headline em {
+        color: var(--gold);
+        font-style: italic;
+      }
+      .final-cta__sub {
+        color: rgba(245, 237, 216, 0.6);
+        font-size: 1rem;
+        margin-bottom: 2.5rem;
+      }
+      .final-cta .subscribe-form {
+        margin: 0 auto;
+        justify-content: center;
+      }
+      .final-cta__note {
+        margin-top: 1rem;
+        font-size: 0.78rem;
+        color: rgba(245, 237, 216, 0.35);
+      }
+      .final-cta__kannada {
+        font-family: var(--font-kannada);
+        font-size: 1.1rem;
+        color: rgba(212, 168, 83, 0.4);
+        margin-top: 3rem;
+      }
+
+      /* ============================================================
+ FOOTER
+ ============================================================ */
+      .footer {
+        background: var(--espresso);
+        padding: 4rem 0 2rem;
+        color: rgba(245, 237, 216, 0.55);
+      }
+      .footer__grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 3rem;
+        padding-bottom: 3rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        margin-bottom: 2rem;
+      }
+      .footer__brand-name {
+        font-family: var(--font-serif);
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--cream);
+        margin-bottom: 0.5rem;
+      }
+      .footer__brand-kannada {
+        font-family: var(--font-kannada);
+        font-size: 0.75rem;
+        color: var(--gold);
+        margin-bottom: 1rem;
+        opacity: 0.7;
+      }
+      .footer__brand-desc {
+        font-size: 0.83rem;
+        line-height: 1.7;
+        max-width: 280px;
+      }
+      .footer__col-title {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.25rem;
+      }
+      .footer__links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+      .footer__links a {
+        font-size: 0.85rem;
+        color: rgba(245, 237, 216, 0.55);
+        transition: color var(--transition);
+      }
+      .footer__links a:hover {
+        color: var(--cream);
+      }
+      .footer__bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.78rem;
+        flex-wrap: wrap;
+      }
+      .footer__copy {
+        color: rgba(245, 237, 216, 0.3);
+      }
+      .footer__bottom-kannada {
+        font-family: var(--font-kannada);
+        color: rgba(212, 168, 83, 0.35);
+        font-size: 0.85rem;
+      }
+
+      @media (max-width: 768px) {
+        .footer__grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer__grid > :first-child {
+          grid-column: span 2;
+        }
+      }
+      @media (max-width: 480px) {
+        .footer__grid {
+          grid-template-columns: 1fr;
+        }
+        .footer__grid > :first-child {
+          grid-column: span 1;
+        }
+        .subscribe-form {
+          flex-direction: column;
+        }
+        .subscribe-form input[type="email"] {
+          min-width: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============================================================
+ TOAST NOTIFICATION
+============================================================ -->
+    <div class="toast" id="toast">
+      Kaapi aytha! You're on the list. See you Tuesday.
+    </div>
+
+    <!-- ============================================================
+ NAV
+============================================================ -->
+    <nav class="nav" id="mainNav">
+      <div class="container">
+        <div class="nav__inner">
+          <a href="#" class="nav__logo">
+            <span class="nav__logo-main">Morning Kaapi </span>
+            <span class="nav__logo-kannada">ಬೆಳಿಗ್ಗೆ ಕಾಫಿ</span>
+          </a>
+          <ul class="nav__links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#inside">What's Inside</a></li>
+            <li><a href="#community">Community</a></li>
+          </ul>
+          <button
+            class="nav__hamburger"
+            id="hamburger"
+            aria-label="Toggle menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+        <!-- Mobile menu -->
+        <div class="nav__mobile" id="mobileMenu">
+          <a href="#about" class="mobile-link">About</a>
+          <a href="#inside" class="mobile-link">What's Inside</a>
+          <a href="#community" class="mobile-link">Community</a>
+          <a href="#subscribe" class="btn btn-primary mobile-link"
+            >Subscribe Free</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============================================================
+ HERO SECTION
+============================================================ -->
+    <section class="hero" id="hero">
+
+      <!-- LEFT PANEL: headline + subscribe -->
+      <div class="hero__panel-left">
+        <div class="hero__eyebrow">
+          <div class="hero__eyebrow-line"></div>
+          <span class="hero__eyebrow-text">Free Weekly Newsletter</span>
+        </div>
+
+        <h1 class="hero__headline fade-up">
+          Your morning,<br/>
+          rooted in<br/>
+          <em>Bengaluru.</em>
+        </h1>
+        <span class="hero__kannada fade-up delay-1">ನಮ್ಮ ಬೆಂಗಳೂರು — Our Bengaluru</span>
+
+        <p class="hero__sub fade-up delay-2">
+          City stories, startup pulses, darshini culture, and the quiet magic
+          of namma Bengaluru — curated and delivered every Tuesday morning.
+          Free, always.
+        </p>
+
+        <div class="hero__form-wrap fade-up delay-3">
+          <form class="hero__subscribe" id="heroForm" onsubmit="handleSubscribe(event)">
+            <input type="email" placeholder="your@email.com" required aria-label="Email address" />
+            <button type="submit">Read Free</button>
+          </form>
+        </div>
+
+        <div class="hero__social-proof fade-up delay-4">
+          <div class="hero__avatars">
+            <div class="hero__avatar ha-1">A</div>
+            <div class="hero__avatar ha-2">P</div>
+            <div class="hero__avatar ha-3">R</div>
+            <div class="hero__avatar ha-4">S</div>
+          </div>
+          <span class="hero__proof-text">
+            <strong>4,200+ readers</strong> every Tuesday
+          </span>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: mosaic of all 3 images with Ken Burns -->
+      <div class="hero__panel-right">
+        <div class="hero__mosaic-overlay"></div>
+        <div class="hero__mosaic">
+          <img class="hero__mosaic-img active" src="assets/images/1.png" alt="Bengaluru morning" />
+          <img class="hero__mosaic-img" src="assets/images/2.png" alt="Filter kaapi" />
+          <img class="hero__mosaic-img" src="assets/images/3.png" alt="Namma Bengaluru" />
+        </div>
+        <div class="hero__caption">
+          <span class="hero__caption-text">ನಮ್ಮ ಬೆಂಗಳೂರು</span>
+        </div>
+      </div>
+
+      <!-- Scroll hint -->
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <span>scroll</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+ MARQUEE TICKER
+============================================================ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <!-- First set -->
+        <span class="ticker__item"
+          >Namma Bengaluru <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Filter Kaapi Culture <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Tech &amp; Startups <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Darshini Diaries <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Weekend Events <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Cubbon Park Mornings <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Builders &amp; Dreamers <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Jacaranda Season <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >MG Road to Malleswaram <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Monsoon City <span class="ticker__dot"></span
+        ></span>
+        <!-- Duplicate set for seamless loop -->
+        <span class="ticker__item"
+          >Namma Bengaluru <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Filter Kaapi Culture <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Tech &amp; Startups <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Darshini Diaries <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Weekend Events <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Cubbon Park Mornings <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Builders &amp; Dreamers <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Jacaranda Season <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >MG Road to Malleswaram <span class="ticker__dot"></span
+        ></span>
+        <span class="ticker__item"
+          >Monsoon City <span class="ticker__dot"></span
+        ></span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+ ABOUT / RITUAL SECTION
+============================================================ -->
+    <section class="ritual section-pad" id="about">
+      <div class="container">
+        <div  class="ritual__inner">
+          <!-- Left: stacked interaction images -->
+          <div  class="ritual-visual fade-up">
+            <div class="ritual-stack">
+              <img
+                class="ritual-stack__img ritual-stack__img--circle2"
+                src="assets/interaction/circle2.png"
+                alt=""
+                aria-hidden="true"
+              />
+              <img
+                class="ritual-stack__img ritual-stack__img--chai"
+                src="assets/interaction/chai.png"
+                alt="A cup of chai"
+              />
+            </div>
+          </div>
+
+          <!-- Right: text -->
+          <div class="ritual__text">
+            <div class="section-label fade-up">The Ritual</div>
+            <h2 class="ritual__headline fade-up delay-1">
+              It starts with a cup.<br />
+              <em>It stays with the city.</em>
+            </h2>
+            <p class="fade-up delay-2">
+              Every morning in Bengaluru, millions of people reach for their
+              steel tumbler of filter kaapi. It's not just coffee — it's a
+              ritual. A pause before the day begins. A conversation starter. A
+              comfort that tastes like home.
+            </p>
+            <p class="fade-up delay-2">
+              Morning Kaapi is built on that same ritual. We're a free weekly
+              newsletter that lands in your inbox every Tuesday, carrying the
+              stories, voices, and currents of this extraordinary city — from
+              the old darshinis of Malleswaram to the new co-working cafés of
+              Koramangala.
+            </p>
+
+            <!-- 4 pillars -->
+            <div class="pillars">
+              <div class="pillar fade-up delay-3">
+                <div class="pillar__icon"></div>
+                <div class="pillar__name">City Pulse</div>
+                <div class="pillar__desc">
+                  What's happening across Bengaluru's neighbourhoods, curated
+                  and contextualised.
+                </div>
+              </div>
+              <div class="pillar fade-up delay-4">
+                <div class="pillar__icon"></div>
+                <div class="pillar__name">Slow Reads</div>
+                <div class="pillar__desc">
+                  Long-form essays, profiles, and stories that deserve more than
+                  a scroll.
+                </div>
+              </div>
+              <div class="pillar fade-up delay-3">
+                <div class="pillar__icon"></div>
+                <div class="pillar__name">Namma Events</div>
+                <div class="pillar__desc">
+                  The weekend's best events, markets, gigs, talks, and hidden
+                  gems.
+                </div>
+              </div>
+              <div class="pillar fade-up delay-4">
+                <div class="pillar__icon"></div>
+                <div class="pillar__name">Builder Spotlight</div>
+                <div class="pillar__desc">
+                  Founders, makers, and dreamers building Bengaluru's future,
+                  one product at a time.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+ BANGALORE SECTION
+============================================================ -->
+    <section class="bangalore section-pad">
+      <div class="container" style="position: relative; z-index: 2">
+        <div
+          class="section-label fade-up"
+          style="color: var(--gold); text-align: center"
+        >
+          Namma Ooru
+        </div>
+        <h2 class="bangalore__headline fade-up delay-1">
+          The city that runs on<br />
+          <em>kaapi, code, and curiosity.</em>
+        </h2>
+        <p class="bangalore__sub fade-up delay-2">
+          Six lenses on the city we love
+        </p>
+
+        <div class="blr-grid">
+          <div class="blr-card fade-up delay-1">
+            <div class="blr-card__icon"></div>
+            <div class="blr-card__title">Cubbon Park &amp; Beyond</div>
+            <div class="blr-card__desc">
+              The city's green lungs, its morning walkers, weekend readers, and
+              the jacaranda canopy that turns MG Road violet every spring. We
+              walk these paths so you can feel them.
+            </div>
+          </div>
+          <div class="blr-card fade-up delay-2">
+            <div class="blr-card__icon"></div>
+            <div class="blr-card__title">Silicon Char Baga</div>
+            <div class="blr-card__desc">
+              From stealth startups in Koramangala to unicorns in Bellandur,
+              Bengaluru's tech ecosystem is unlike any other. We track the
+              deals, the pivots, the shutdowns, and the launches.
+            </div>
+          </div>
+          <div class="blr-card fade-up delay-3">
+            <div class="blr-card__icon"></div>
+            <div class="blr-card__title">Darshini Diaries</div>
+            <div class="blr-card__desc">
+              Idli-vada for ₹30. Filter kaapi in a steel tumbler. Masala dosa
+              with the perfect crisp. Bengaluru's stand-and-eat darshinis are
+              cultural institutions — and we celebrate every one.
+            </div>
+          </div>
+          <div class="blr-card fade-up delay-4">
+            <div class="blr-card__icon"></div>
+            <div class="blr-card__title">The Indie Scene</div>
+            <div class="blr-card__desc">
+              Live music at Windmills. Art installations in Indiranagar. Zines
+              at the weekend pop-up. Comedy shows in Koramangala. Bengaluru's
+              indie culture runs deep and wide.
+            </div>
+          </div>
+          <div class="blr-card fade-up delay-5">
+            <div class="blr-card__icon"></div>
+            <div class="blr-card__title">Monsoon City</div>
+            <div class="blr-card__desc">
+              When the rains come, Bengaluru transforms. Petrichor on hot
+              tarmac, chai at the pavement stall, the eerie beauty of a
+              waterlogged Koramangala — this city tells its best stories in the
+              rain.
+            </div>
+          </div>
+          <div class="blr-card fade-up delay-6">
+            <div class="blr-card__icon"></div>
+            <div class="blr-card__title">Old &amp; New</div>
+            <div class="blr-card__desc">
+              The old homes of Basavanagudi next to glass towers in Whitefield.
+              Malleswaram's century-old market by the neon glow of new bars.
+              Bengaluru holds its past close while hurtling forward.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom city artwork -->
+      <div class="skyline" aria-hidden="true">
+        <img src="assets/images/bottom.png" alt="" />
+      </div>
+    </section>
+
+    <!-- ============================================================
+ WHAT'S INSIDE SECTION
+============================================================ -->
+    <section class="inside section-pad" id="inside">
+      <div class="container">
+        <div class="section-label fade-up">Every Tuesday</div>
+        <h2 class="inside__headline fade-up delay-1">
+          What's waiting in your inbox
+        </h2>
+        <p class="inside__sub fade-up delay-2">
+          Seven recurring features. One beautiful newsletter. Zero fluff.
+        </p>
+
+        <div class="inside-grid">
+          <!-- Wide featured card -->
+          <div class="inside-card inside-card--wide fade-up delay-1">
+            <div class="ic-icon"></div>
+            <div>
+              <div class="ic-tag">Featured</div>
+              <div class="ic-title">The First Pour</div>
+              <div class="ic-desc">
+                The lead story of every issue. A deeply reported, beautifully
+                written piece about something real happening in Bengaluru — a
+                neighbourhood changing, a person building something remarkable,
+                a moment in the city's ongoing story. This is where we pour
+                everything we've got.
+              </div>
+            </div>
+          </div>
+
+          <!-- City Digest -->
+          <div class="inside-card fade-up delay-1">
+            <div class="ic-accent"></div>
+            <div class="ic-tag">Weekly</div>
+            <div class="ic-icon"></div>
+            <div class="ic-title">City Digest</div>
+            <div class="ic-desc">
+              Five quick stories from across the city's neighbourhoods —
+              infrastructure, culture, people, policy, and the stuff that
+              slipped through the cracks of mainstream coverage.
+            </div>
+          </div>
+
+          <!-- Long Read -->
+          <div class="inside-card fade-up delay-2">
+            <div class="ic-accent"></div>
+            <div class="ic-tag">Deep Dive</div>
+            <div class="ic-icon"></div>
+            <div class="ic-title">Long Read</div>
+            <div class="ic-desc">
+              One long-form piece per issue. Essays, reportage, and narratives
+              that ask bigger questions about this city — its past, its future,
+              and who gets to shape it.
+            </div>
+          </div>
+
+          <!-- The Weekend Board -->
+          <div class="inside-card fade-up delay-3">
+            <div class="ic-accent"></div>
+            <div class="ic-tag">Events</div>
+            <div class="ic-icon"></div>
+            <div class="ic-title">The Weekend Board</div>
+            <div class="ic-desc">
+              The city's weekend, hand-picked. Live music, art shows, farmer's
+              markets, heritage walks, comedy nights, pop-ups. The best things
+              happening from Friday to Sunday.
+            </div>
+          </div>
+
+          <!-- Builder Spotlight -->
+          <div class="inside-card fade-up delay-1">
+            <div class="ic-accent"></div>
+            <div class="ic-tag">Startup & Tech</div>
+            <div class="ic-icon"></div>
+            <div class="ic-title">Builder Spotlight</div>
+            <div class="ic-desc">
+              One founder, maker, or builder per issue. Not just the unicorn
+              story — the full story. The idea, the doubt, the grind, and what
+              drives them to keep building in this city.
+            </div>
+          </div>
+
+          <!-- Eat This Week -->
+          <div class="inside-card fade-up delay-2">
+            <div class="ic-accent"></div>
+            <div class="ic-tag">Food</div>
+            <div class="ic-icon"></div>
+            <div class="ic-title">Eat This Week</div>
+            <div class="ic-desc">
+              A restaurant, darshini, or food spot worth your time and money.
+              From ₹30 idlis to ₹3000 tasting menus — Bengaluru's food scene
+              deserves honest, enthusiastic coverage.
+            </div>
+          </div>
+
+          <!-- Last Sip -->
+          <div class="inside-card fade-up delay-3">
+            <div class="ic-accent"></div>
+            <div class="ic-tag">Closing Note</div>
+            <div class="ic-icon"></div>
+            <div class="ic-title">Last Sip</div>
+            <div class="ic-desc">
+              A short, personal note to close the issue. A quote, an
+              observation, a passing thought about living in Bengaluru. Like the
+              last sip of kaapi — brief, warm, and lingering.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+ SAMPLE EDITION SECTION
+============================================================ -->
+    <section class="sample section-pad" id="sample">
+      <div class="container">
+        <div class="sample__inner">
+          <!-- Left -->
+          <div>
+            <div class="section-label fade-up">See It First</div>
+            <h2 class="sample__headline fade-up delay-1">
+              A taste of what<br />
+              <em>Tuesday feels like</em>
+            </h2>
+            <p class="sample__desc fade-up delay-2">
+              Every Morning Kaapi issue is carefully crafted — not templated. We
+              write, curate, and edit each one to feel like a letter from a
+              friend who loves this city as much as you do.
+            </p>
+            <div class="sample__features fade-up delay-3">
+              <div class="sample__feature">
+                Arrives in your inbox every Tuesday at 7 AM
+              </div>
+              <div class="sample__feature">
+                5–8 minute read — perfect with your kaapi
+              </div>
+              <div class="sample__feature">
+                No ads, no sponsored content, ever
+              </div>
+              <div class="sample__feature">
+                Plain text option for the purists among us
+              </div>
+              <div class="sample__feature">
+                Archive access to all past issues
+              </div>
+            </div>
+            <div class="fade-up delay-4">
+              <a href="#subscribe" class="btn btn-primary"
+                >Start Reading Free
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Email mockup -->
+          <div class="email-mockup fade-up delay-2">
+            <div class="email-topbar">
+              <div class="email-dot ed-r"></div>
+              <div class="email-dot ed-y"></div>
+              <div class="email-dot ed-g"></div>
+              <span class="email-topbar-text">Morning Kaapi — Issue #42</span>
+            </div>
+
+            <div class="email-header">
+              <div class="email-header__logo">Morning Kaapi</div>
+              <div class="email-header__date">
+                Tuesday, 14 January 2025 · Issue #42
+              </div>
+            </div>
+
+            <div class="email-body">
+              <div class="email-section">
+                <div class="email-section-label">First Pour</div>
+                <div class="email-section-title">
+                  The Last Kaapi Shop on Infantry Road
+                </div>
+                <div class="email-section-text">
+                  For 62 years, Krishnamurthy Coffee House has stood at the
+                  corner of Infantry Road and Cubbon Road. This Tuesday, we
+                  spent a morning with Mr. K. Subramaniam, 74, who has made
+                  filter kaapi the same way since he was 14 years old. The shop
+                  closes in March...
+                </div>
+              </div>
+
+              <div class="email-section">
+                <div class="email-section-label">Long Read</div>
+                <div class="email-section-title">
+                  Why Bengaluru's Lakes Are Coming Back
+                </div>
+                <div class="email-section-text">
+                  A year after the Bellandur flooding made headlines, a quiet
+                  group of citizens, bureaucrats, and ecologists has been
+                  working to restore 14 lakes. We report on what's working...
+                </div>
+              </div>
+
+              <div class="email-section">
+                <div class="email-section-label">Weekend Board</div>
+                <div class="email-section-title">
+                  This Weekend: Jazz at Windmills, Malleswaram Market
+                </div>
+                <div class="email-section-text">
+                  <strong style="color: var(--dark-roast)">Fri:</strong> Jazz
+                  Night at Windmills Craftworks (7 PM) ·
+                  <strong style="color: var(--dark-roast)">Sat:</strong>
+                  Malleswaram 18th Cross Sunday Market (9 AM) ·
+                  <strong style="color: var(--dark-roast)">Sun:</strong>
+                  Heritage Walk, Shivajinagar...
+                </div>
+              </div>
+
+              <div class="email-section">
+                <div class="email-section-label">Last Sip</div>
+                <div class="email-section-title">
+                  "Every city gets the morning it deserves."
+                </div>
+                <div class="email-section-text">
+                  Bengaluru gets jacarandas in February, dosas at 6 AM, and the
+                  sound of auto-rickshaws negotiating the first honk of the day.
+                  We deserve every bit of it. See you next Tuesday.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+ FINAL CTA SECTION
+============================================================ -->
+    <section class="final-cta section-pad" id="subscribe">
+      <div class="container" style="position: relative; z-index: 2">
+        <div class="final-cta__icon fade-up"></div>
+        <h2 class="final-cta__headline fade-up delay-1">
+          Your Tuesday morning<br />
+          just got <em>better.</em>
+        </h2>
+        <p class="final-cta__sub fade-up delay-2">
+          Join 4,200+ Bengalureans. Free, forever. Unsubscribe anytime.
+        </p>
+        <div class="fade-up delay-3">
+          <form
+            class="subscribe-form subscribe-form--dark"
+            id="ctaForm"
+            onsubmit="handleSubscribe(event)"
+          >
+            <input
+              type="email"
+              placeholder="your@email.com"
+              required
+              aria-label="Email address"
+            />
+            <button type="submit" class="btn btn-primary">
+              Subscribe Free
+            </button>
+          </form>
+          <p class="final-cta__note">
+            No spam. No ads. Just Bengaluru, every Tuesday at 7 AM.
+          </p>
+        </div>
+        <p class="final-cta__kannada fade-up delay-4">
+          ನಮ್ಮ ಬೆಂಗಳೂರು · ನಮ್ಮ ಕಾಫಿ
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+ FOOTER
+============================================================ -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <!-- Brand column -->
+          <div>
+            <div class="footer__brand-name">Morning Kaapi</div>
+            <div class="footer__brand-kannada">ಬೆಳಿಗ್ಗೆ ಕಾಫಿ</div>
+            <p class="footer__brand-desc">
+              A free weekly newsletter about Bengaluru — its stories, its
+              streets, its food, its founders, and its soul. Delivered every
+              Tuesday morning, like a cup of filter kaapi you didn't know you
+              needed.
+            </p>
+          </div>
+
+          <!-- Explore column -->
+          <div>
+            <div class="footer__col-title">Explore</div>
+            <ul class="footer__links">
+              <li><a href="#about">About Morning Kaapi</a></li>
+              <li><a href="#inside">What's Inside</a></li>
+              <li><a href="#community">Community</a></li>
+              <li><a href="#sample">Sample Issue</a></li>
+              <li><a href="#subscribe">Subscribe Free</a></li>
+              <li><a href="#">Archive</a></li>
+            </ul>
+          </div>
+
+          <!-- Connect column -->
+          <div>
+            <div class="footer__col-title">Connect</div>
+            <ul class="footer__links">
+              <li><a href="#">Twitter / X</a></li>
+              <li><a href="#">Instagram</a></li>
+              <li><a href="#">LinkedIn</a></li>
+              <li><a href="#">Write for Us</a></li>
+              <li><a href="#">Advertise</a></li>
+              <li><a href="#">hello@morningkaapi.in</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <span class="footer__copy"
+            >© 2025 Morning Kaapi. Made with in Bengaluru.</span
+          >
+          <span class="footer__bottom-kannada">ನಮ್ಮ ಬೆಂಗಳೂರು</span>
+          <span class="footer__copy" style="display: flex; gap: 1.5rem">
+            <a href="#" style="color: rgba(245, 237, 216, 0.3)">Privacy</a>
+            <a href="#" style="color: rgba(245, 237, 216, 0.3)">Unsubscribe</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================================
+ JAVASCRIPT
+============================================================ -->
+    <script>
+      /* ── Nav scroll behavior ── */
+      const nav = document.getElementById("mainNav");
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (window.scrollY > 40) {
+            nav.classList.add("scrolled");
+          } else {
+            nav.classList.remove("scrolled");
+          }
+        },
+        { passive: true },
+      );
+
+      /* ── Hamburger menu ── */
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("open");
+        mobileMenu.classList.toggle("open");
+      });
+
+      // Close mobile menu when a link inside it is clicked
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburger.classList.remove("open");
+          mobileMenu.classList.remove("open");
+        });
+      });
+
+      /* ── Toast notification ── */
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast() {
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 4000);
+      }
+
+      /* ── Subscribe form handler ── */
+      function handleSubscribe(event) {
+        event.preventDefault();
+        const form = event.target;
+        const input = form.querySelector('input[type="email"]');
+        // Basic validation is already handled by required + type="email"
+        input.value = "";
+        showToast();
+      }
+
+      /* ── Smooth scroll for anchor links (polyfill fallback) ── */
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      /* ── Hero mosaic image cycle ── */
+      (function () {
+        const imgs = document.querySelectorAll(".hero__mosaic-img");
+        let current = 0;
+        setInterval(() => {
+          imgs[current].classList.remove("active");
+          current = (current + 1) % imgs.length;
+          imgs[current].classList.add("active");
+        }, 5500);
+      })();
+
+      /* ── Chai image parallax on mouse move ── */
+      (function () {
+        const section = document.getElementById("about");
+        const stack = document.querySelector(".ritual-stack");
+        const chai = document.querySelector(".ritual-stack__img--chai");
+        const circle = document.querySelector(".ritual-stack__img--circle2");
+        if (!stack || !chai || !section) return;
+
+        const chaiStrength = 0.20;
+        const circleStrength = 0.13;
+
+        let targetX = 0, targetY = 0;
+        let chaiX = 0, chaiY = 0;
+        let circleX = 0, circleY = 0;
+        let isInSection = false;
+
+        function lerp(a, b, t) { return a + (b - a) * t; }
+
+        function animate() {
+          chaiX = lerp(chaiX, targetX * chaiStrength, 0.08);
+          chaiY = lerp(chaiY, targetY * chaiStrength, 0.08);
+          circleX = lerp(circleX, targetX * circleStrength, 0.08);
+          circleY = lerp(circleY, targetY * circleStrength, 0.08);
+
+          chai.style.transform = `translate(calc(-50% + ${chaiX}px), calc(-50% + ${chaiY}px))`;
+          if (circle) circle.style.transform = `translate(calc(-50% + ${circleX}px), calc(-50% + ${circleY}px))`;
+
+          requestAnimationFrame(animate);
+        }
+
+        // Only track mouse when inside the ritual section
+        section.addEventListener("mousemove", (e) => {
+          const rect = stack.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          targetX = e.clientX - cx;
+          targetY = e.clientY - cy;
+        });
+
+        // Reset when mouse leaves the section
+        section.addEventListener("mouseleave", () => {
+          targetX = 0;
+          targetY = 0;
+        });
+
+        animate();
+      })();
+    </script>
+  </body>
+</html>
